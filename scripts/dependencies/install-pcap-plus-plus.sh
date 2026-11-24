@@ -6,7 +6,7 @@ HERE=$(dirname $(readlink -e $0))
 source "${HERE}/install-helpers.sh"
 
 URL='https://github.com/seladb/PcapPlusPlus.git'
-COMMIT='a49a79e0b67b402ad75ffa96c1795def36df75c8'
+COMMIT='v26.07'
 
 
 pkgdir="${LOCAL_REPO_PATH}/PcapPlusPlus"

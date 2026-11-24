@@ -65,7 +65,7 @@ endif()
 find_package(Boost COMPONENTS filesystem iostreams log program_options regex serialization REQUIRED)
 find_package(FUSE3 REQUIRED)
 find_package(OpenSSL 3 REQUIRED)
-find_package(PcapPlusPlus 25.05 REQUIRED)
+find_package(PcapPlusPlus 26.07 REQUIRED)
 find_package(ZLIB REQUIRED)
 
 set(PCAPFS_COMMON_SOURCES
