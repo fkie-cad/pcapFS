@@ -281,8 +281,12 @@ size_t pcapfs::DhcpFile::read(uint64_t startOffset, size_t length, const Index &
     const FilePtr filePtr = idx.get({offsetType, fragment.id});
     filePtr->read(0 + fragment.start, fragment.length, idx, reinterpret_cast<char *>(rawData.data()));
     const std::string output_string = parseDhcpToJson(rawData);
-    memcpy(buf, output_string.c_str() + startOffset, length);
-    return std::min((size_t) output_string.length() - startOffset, length);
+    if (startOffset >= output_string.length()) {
+        return 0;
+    }
+    size_t read_count = std::min(output_string.length() - startOffset, length);
+    memcpy(buf, output_string.c_str() + startOffset, read_count);
+    return read_count;
 }
 
 
