@@ -655,8 +655,11 @@ size_t pcapfs::CobaltStrikeFile::read(uint64_t startOffset, size_t length, const
     else
         decryptedData = fromClient ? readClientContent(rawData): readServerContent(rawData);
 
-    memcpy(buf, decryptedData.data() + startOffset, length);
-    return std::min(decryptedData.size() - startOffset, length);
+    if (startOffset >= decryptedData.size())
+        return 0;
+    size_t read_count = std::min(decryptedData.size() - startOffset, length);
+    memcpy(buf, decryptedData.data() + startOffset, read_count);
+    return read_count;
 }
 
 
