@@ -305,7 +305,7 @@ void pcapfs::FtpControlFile::handleCommandTypes(std::shared_ptr<FtpControlFile> 
         result->setProperty(ftp::FtpCommands::PASS, (parameters.size() > 0) ? parameters.at(0) : "");
     } else if (command == ftp::FtpCommands::USER) {
         result->setProperty(ftp::FtpCommands::USER, (parameters.size() > 0) ? parameters.at(0) : "");
-    } else if (command == ftp::FtpCommands::PORT) {
+    } else if (command == ftp::FtpCommands::PORT && parameters.size() > 0) {
         result->setProperty("activeDataPort", parsePassivePort(parameters.at(0)));
     } else if (command == ftp::FtpCommands::CWD && response.code == ftp::FtpResponseCodes::FileActionSuccessful && parameters.size() > 0) {
         const std::string rootDirName = "FILES_FROM_" + result->getProperty(prop::dstIP);
