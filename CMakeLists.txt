@@ -184,6 +184,7 @@ if (BUILD_TESTING)
             tests/unit/test-nfs-stream.cpp
             tests/unit/test-nfs-file.cpp
             tests/unit/test-nfs-manager.cpp
+            tests/unit/test-smb-packet.cpp
             )
     target_link_libraries(unittests PRIVATE pcapfs_obj Catch2::Catch2)
     target_include_directories(unittests PRIVATE
