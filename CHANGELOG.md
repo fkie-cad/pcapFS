@@ -10,6 +10,7 @@
 - Several memory leaks in crypto and HTTP decompression
 - Build failure with newer OpenSSL (version 4)
 - Several smaller bugfixes and out-of-bounds read hardening
+- SMB2: crash (uncaught out-of-range) on a body-less SMB2 message aborted the entire capture analysis; such messages are now rejected cleanly
 
 ### Added
 - NFSv4 (minor versions 0-2 over TCP) as supported protocol including reconstruction of the server-side directory hierarchy
