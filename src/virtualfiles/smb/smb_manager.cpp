@@ -8,7 +8,7 @@
 void pcapfs::smb::SmbManager::parsePacketMinimally(const uint8_t* data, size_t len, uint16_t commandToParse, SmbContextPtr &smbContext) {
     if (*(uint32_t*) data == ProtocolId::SMB2_PACKET_HEADER_ID) {
         // classic SMB2 packet header
-        if (len < 64)
+        if (len < 66) // 64-byte header + at least 2 bytes for the body structure size
             return;
 
         const std::shared_ptr<Smb2Header> packetHeader = std::make_shared<Smb2Header>(data);

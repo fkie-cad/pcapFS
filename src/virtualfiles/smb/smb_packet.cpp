@@ -12,6 +12,8 @@ pcapfs::smb::SmbPacket::SmbPacket(const uint8_t* data, size_t len, SmbContextPtr
         // classic SMB2 packet header
         if (len < 64)
             throw SmbError("Invalid SMB2 Packet Header");
+        if (len < 66) // 64-byte header + at least 2 bytes for the body structure size
+            throw SmbError("SMB2 message too short (missing body)");
 
         const std::shared_ptr<Smb2Header> packetHeader = std::make_shared<Smb2Header>(data);
         if (!(packetHeader->flags & Smb2HeaderFlags::SMB2_FLAGS_ASYNC_COMMAND)) {
